@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+
+{% block css %}
+    {% load static %} {% load compress %}{% compress css %}
+    <link rel="stylesheet" type="text/x-scss" href="{% static 'styles/home.scss' %}">
+    {% endcompress %}
+{% endblock css %}
+
+{% block page_content %}
+<section id='profile'>
+    <h2>{{ profile.firstName }} {{ profile.lastName }}</h2>
+    {{ profile.bio | safe }}
+    <div class='profile_images'>
+        <img id='profile_image' src='{{ profile.mainImage.image }}'/>
+        <article class="socials">
+            <span class="social" onclick="openMessage();">
+                <img src='/static/icon/ui/email.svg' title="CONTACT ME"/>
+            </span>
+            {% for social in socials %}
+                <a class='social' href="{{social.url}}" target='_blank' title='{{social.name}}'>
+                    <img  src='{{social.icon}}'/>
+                </a>
+            {% endfor %}
+        </article>
+    </div>
+    <div class='controls'>
+        <a class="button" href="/profile/">More about me</a>
+    </div>
+</section>
+<section id='projects'>
+    <h2>
+        PROJECTS
+    </h2>
+    {% for project in projects %}
+        <article class='project'>
+            <a href="/projects/{{project.permalink}}">
+                <img src='{{project.icon}}'/>
+            </a>
+            <div class='project_content'>
+                <h3>
+                    <a href="/projects/{{project.permalink}}">{{project.name}}</a>
+                </h3>
+                {{project.header}}
+            </div>
+        </article>
+    {% endfor %}
+    <div class='controls'>
+        <a class="button" href="/projects/">See all projects</a>
+    </div>
+</section>
+{% endblock page_content %}
+

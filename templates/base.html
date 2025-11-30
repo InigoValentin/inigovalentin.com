@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <title>{% block title %}{% endblock title%}</title>
+  {% load static %}
+  {% load compress %}{% compress css %}
+  <link type="text/x-scss" href="{% static 'styles/global.scss' %}" rel="stylesheet" />
+  {% endcompress %}
+  {% block css %}{% endblock css %}
+  <script src="{% static 'script/ui.js' %}"></script>
+  </head>
+  <body>
+    <header>
+      <div id='logo'>inigoValentin</div>
+      <nav>
+        <a href='/'><img src='/static/icon/ui/home.svg'/>Home</a>
+        <a href='/profile/'> <img src='/static/icon/ui/profile.svg'/>About Me</a>
+        <a href='/projects/'> <img src='/static/icon/ui/project.svg'/>Projects</a>
+      </nav>
+    </header>
+    <main>{% block page_content %}{% endblock page_content %}</main>
+    <footer>
+      <div id='footer_left'>
+        <span id='footer_follow' class='desktop'>Follow me</span>
+        <div>
+          <span class="social" onclick="openMessage();">
+              <img src='/static/icon/ui/email.svg' title="CONTACT ME"/>
+          </span>
+          {% for social in socials %}
+            <a class='social' href="{{social.url}}" target='_blank' title='{{social.name}}'>
+              <img  src='{{social.icon}}'/>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div id='footer_center'>
+        <span>{{profile.copyright}}</span>
+        <span>All content licensed under GPLv3 unless stated otherwise.</span>
+      </div>
+      <div id='footer_right'>
+        <a id='footer_help' href='/help/'>Help</a>
+      </div>
+    </footer>
+    <div id="message_cover" onclick="closeMessage();"></div>
+    <section id="message">
+      <h2 onClick="closeMessage();">
+        Contact Me
+        <img src='/static/icon/ui/close.svg' title='Close'/>
+      </h2>
+      <form id="message_form" action="/send_message/" method="post">
+        <label for="name">Your name:</label>
+        <input type="text" id="name" name="name" required />
+        <label for="email">eMail:</label>
+        <input type="email" id="email" name="email" required />
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </body>
+</html>

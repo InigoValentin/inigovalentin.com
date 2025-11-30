@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+
+{% block css %}
+    {% load static %} {% load compress %}{% compress css %}
+    <link rel="stylesheet" type="text/x-scss" href="{% static 'styles/project.scss' %}">
+    {% endcompress %}
+{% endblock css %}
+
+{% block page_content %}
+<section id='project'>
+    <h2>{{ project.name }}</h2>
+    <article>
+        <img class="icon" src="{{project.icon}}"/>
+        <div class="header">{{ project.header }}</div>
+        <div class="description">{{ project.description | safe }}</div>
+        <div class="comment">{{ project.comment | safe }}</div>
+        <div class="images">
+            {% for image in project.projectImage.all %}
+                <div class="image">
+                    <img class="project_image" src="{{image.image}}"/>
+                    <span class="image_name">{{image.name}}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+<section id='details'>
+    <h2>Details</h2>
+    <article class='tags'>
+        <h3>Tags</h3>
+        {% for tag in project.projectTag.all %}
+            <div class="tag">
+                <img class="{{tag.className}}" src="{{tag.icon}}"/>
+                <span class="{{tag.className}}">{{ tag.name }}</span>
+            </div>
+        {% endfor %}
+    </article>
+    <article class="urls">
+        <h3>Links</h3>
+        {% for url in project.projectUrl.all %}
+            <div class="url">
+                <img class="url_icon" src="{{url.icon}}"/>
+                <a class="url_link" href="{{url.url}}" target="_blank">{{ url.name }}</a>
+            </div>
+        {% endfor %}
+    </article>
+    <article class="license">
+        <h3>License</h3>
+        <img class="license_icon" src="{{project.license.icon}}"/>
+    </article>
+</section>
+{% endblock page_content %}
+
