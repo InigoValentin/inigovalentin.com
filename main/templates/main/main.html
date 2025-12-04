@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load compress %}
+
+{% block html %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+  <head>
+  <meta charset="utf-8">
+  <title>{{ meta.title }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ meta.description }}" />
+  <meta property='og:title' content='{{ meta.title }}'/>
+  <meta property='og:url' content='https://inigovalentin.com/'/>
+  <meta property='og:description' content='{{ meta.description }}'/>
+  <meta property='og:image' content='{{ meta.image }}'/>
+  <meta property='og:site_name' content='{{ meta.site_name }}'/>
+  <meta property='og:type' content='website'/>
+  <meta property='og:locale' content='{{ LANGUAGE_CODE }}'/>
+  <meta name="robots" content="index,follow">
+  {% compress css %}
+    <link type="text/x-scss" href="{% static 'styles/global.scss' %}" rel="stylesheet" />
+  {% endcompress %}
+  {% block css %}{% endblock css %}
+  <script src="{% static 'script/ui.js' %}"></script>
+  </head>
+  <body>
+    <header>
+      <div id='logo'>inigoValentin</div>
+      <nav>
+        <a href='/'><img src='/static/icon/ui/home.svg'/>{% translate "Home" %}</a>
+        <a href='/profile/'> <img src='/static/icon/ui/profile.svg'/>{% translate "About Me" %}</a>
+        <a href='/projects/'> <img src='/static/icon/ui/project.svg'/>{% translate "Projects" %}</a>
+      </nav>
+    </header>
+    <main>{% block page_content %}{% endblock page_content %}</main>
+    <footer>
+      <div id='footer_left'>
+        <span class="social" onclick="openMessage();">
+            <img src='/static/icon/ui/email.svg' title="CONTACT ME"/>
+        </span>
+        {% for social in profile.get_socials %}
+          <a class='social' href="{{social.url}}" target='_blank' title='{{social.name}}'>
+            <img  src='{{social.icon}}'/>
+          </a>
+        {% endfor %}
+      </div>
+      <div id='footer_center'>
+        <span>{{profile.get_copyright}}</span>
+        <span>{% translate "All content licensed under GPLv3 unless stated otherwise." %}</span>
+      </div>
+      <div id='footer_right'>
+        <a id='footer_help' href='/help/'>{% translate "Help" %}</a>
+        <div id="language_switcher">
+           {% get_current_language as LANGUAGE_CODE %}
+           {% get_available_languages as LANGUAGES %}
+           {% for lang in LANGUAGES %}
+             <a class="language {% if lang.0 == LANGUAGE_CODE %}selected{% endif %}" onClick="setLanguage('{{ lang.0 }}')">
+                <img src="/static/icon/lang/{{ lang.0 }}.svg" alt="{{ lang.1 }}"/>
+             </a>
+           {% endfor %}
+        </div>
+      </div>
+    </footer>
+    <div id="message_cover" onclick="closeMessage();"></div>
+    <section id="message">
+      <h2 onClick="closeMessage();">
+        {% translate "Contact Me" %}
+        <img src='/static/icon/ui/close.svg' title='Close'/>
+      </h2>
+      <form id="message_form" action="/send_message/" method="post">
+        <label for="name">{% translate "Your name:" %}</label>
+        <input type="text" id="name" name="name" required />
+        <label for="email">{% translate "eMail:" %}</label>
+        <input type="email" id="email" name="email" required />
+        <label for="message">{% translate "Message:" %}</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit">{% translate "Send" %}</button>
+      </form>
+    </section>
+  </body>
+</html>
+{% endblock html%}

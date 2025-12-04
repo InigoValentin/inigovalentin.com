@@ -11,3 +11,9 @@ function closeMessage(){
     document.getElementById('message').style.display = 'none';
     document.getElementById('message').style.opacity = 0;
 }
+
+function setLanguage(lang){
+    console.log("SETTING COOKIE " + lang);
+    document.cookie = "language=" + lang + ";path=/;max-age=31536000";
+    location.reload();
+}

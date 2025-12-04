@@ -1,38 +1,74 @@
+from django.utils.translation import gettext
 from django.shortcuts import render
-from main.models.social import Social
-from main.models.project import Project
-from main.models.profile import Profile
-
+from .models.project import Project
+from .models.profile import Profile
 
 def home(request):
-    socials = Social.objects.all().order_by('priority')
-    projects = Project.objects.all().order_by('priority')[:3]
     profile = Profile.objects.first()
+    projects = Project.objects.all()[:3]
+    host = request.scheme + "://" + request.get_host()
     context = {
         "profile": profile,
-        "socials": socials,
-        "projects": projects
+        "projects": projects,
+        "meta": {
+            "host": host,
+            "canonical": host,
+            "site_name": profile.displayName,
+            "title": profile.get_full_name() + " - " + profile.get_text("TAGLINE"),
+            "description": profile.get_text("HOME_DESCRIPTION"),
+            "image": host + profile.get_main_image().image.name
+        }
     }
     return render(request, "main/home.html", context)
 
-def projects(request):
-    socials = Social.objects.all().order_by('priority')
+def profile(request):
     profile = Profile.objects.first()
-    projects = Project.objects.all().order_by('priority')
+    host = request.scheme + "://" + request.get_host()
     context = {
         "profile": profile,
-        "socials": socials,
-        "projects": projects
+        "meta": {
+            "host": host + "/",
+            "canonical": host + "/profile/",
+            "site_name": profile.displayName,
+            "title": gettext("About me") + " - " + profile.get_full_name(),
+            "description": profile.get_text("PROFILE_DESCRIPTION"),
+            "image": host + profile.get_main_image().image.name
+        }
+    }
+    return render(request, "main/profile.html", context)
+
+def projects(request):
+    profile = Profile.objects.first()
+    projects = Project.objects.all()
+    host = request.scheme + "://" + request.get_host()
+    context = {
+        "profile": profile,
+        "projects": projects,
+        "meta": {
+            "host": host,
+            "canonical": host + "/projects/",
+            "site_name": profile.displayName,
+            "title": gettext("Projects") + " - " + profile.get_full_name(),
+            "description": profile.get_text("PROJECTS_DESCRIPTION"),
+            "image": host + profile.get_main_image().image.name
+        }
     }
     return render(request, "main/projects.html", context)
 
 def project(request, pk):
-    socials = Social.objects.all().order_by('priority')
     profile = Profile.objects.first()
     project = Project.objects.get(permalink=pk)
+    host = request.scheme + "://" + request.get_host()
     context = {
         "profile": profile,
-        "socials": socials,
-        "project": project
+        "project": project,
+        "meta": {
+            "host": host,
+            "canonical": host + "/projects/" + pk,
+            "site_name": profile.displayName,
+            "title": project.name + " - " + profile.get_full_name(),
+            "description": project.header,
+            "image": host + project.icon.name
+        }
     }
     return render(request, "main/project.html", context)

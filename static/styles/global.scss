@@ -195,6 +195,19 @@ footer{
             font-size: 65%;
         }
     }
+
+    div#language_switcher{
+        a.language img{
+            width: 2em;
+            border: 0.2em solid #000000;
+            border-radius: 0.3em;
+            cursor: pointer;
+        }
+        a.language.selected img{
+            border: 0.2em solid #735c00;
+            box-shadow: 0 0 0.2em #ffb300;
+        }
+    }
 }
 
 div.tag{

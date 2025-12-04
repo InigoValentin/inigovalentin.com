@@ -1,0 +1,33 @@
+{% extends "main/main.html" %}
+{% load i18n %}
+{% load profile_extras %}
+{% load static %}
+{% load compress %}
+
+{% block css %}
+  {% compress css %}
+    <link rel="stylesheet" type="text/x-scss" href="{% static 'styles/profile.scss' %}">
+  {% endcompress %}
+{% endblock css %}
+
+{% block page_content %}
+  <section id='profile'>
+    <h2>{{ profile.get_full_name }}</h2>
+    {{ profile|get_text:"TAGLINE" }}
+    {{ profile|get_text:"BIO" | safe}}
+    <div class='profile_images'>
+      <img id='profile_image' src='{{ profile.get_main_image.image }}'/>
+      <article class="socials">
+        <span class="social" onclick="openMessage();">
+          <img src='/static/icon/ui/email.svg' title="CONTACT ME"/>
+        </span>
+        {% for social in profile.get_socials %}
+          <a class='social' href="{{social.url}}" target='_blank' title='{{social.name}}'>
+            <img src='{{social.icon}}'/>
+          </a>
+        {% endfor %}
+      </article>
+    </div>
+  </section>
+{% endblock page_content %}
+

@@ -1,0 +1,39 @@
+{% extends "main/main.html" %}
+{% load i18n %}
+{% load profile_extras %}
+{% load static %}
+{% load compress %}
+
+{% block css %}
+  {% compress css %}
+    <link rel="stylesheet" type="text/x-scss" href="{% static 'styles/projects.scss' %}">
+  {% endcompress %}
+{% endblock css %}
+
+{% block page_content %}
+
+  <section id='projects'>
+    <h2>{% translate "Projects" %}</h2>
+    <div>{{ profile|get_text:"PROJECTS" | safe}}</div>
+    {% for project in projects %}
+      <article class='project'>
+        <a href="/projects/{{project.permalink}}">
+          <img class="project_icon" src='{{project.icon}}'/>
+        </a>
+        <div class='project_content'>
+          <h3><a href="/projects/{{project.permalink}}">{{project.name}}</a></h3>
+          {{project.header}}
+          <div class="tags">
+            {% for tag in project.tags.all %}
+              <div class="tag">
+                <img class="{{tag.get_class_name}}" src="{{tag.icon}}"/>
+                <span class="{{tag.get_class_name}}">{{ tag.name }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock page_content %}
+

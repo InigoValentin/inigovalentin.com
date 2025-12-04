@@ -1,0 +1,36 @@
+section#profile{
+    margin: auto;
+    max-width: 80em;
+
+    div.profile_images{
+        display: flex;
+        justify-content: center;
+        img#profile_image{
+            max-width: 12em;
+            max-height: 12em;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0.1em #000000, 0 0 0 0.3em #66bf38, 0 0 0 0.4em #000000;
+            margin-right: 1.5em;
+        }
+        article.socials{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            img{
+                width: 4em;
+                height: 4em;
+                margin-right: 0.5em;
+                background-color: #ffffff;
+                border: 0.2em solid #ffffff;
+                border-radius: 0.4em;
+                box-shadow: 0 0 0.3em #003300;
+                transition: all .2s ease-in-out;
+                cursor: pointer;
+            }
+            img:hover{
+                border-radius: 50%;
+                box-shadow: 0 0 0.5em #55aa55;
+            }
+        }
+    }
+    p{text-indent: 1.2em;}
+}
