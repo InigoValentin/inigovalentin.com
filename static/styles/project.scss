@@ -3,14 +3,10 @@ section#project{
     vertical-align: top;
     width: calc(100% - 25em);
     article{
-        img.icon{
-            display: inline-block;
-            vertical-align: middle;
+        img.project_icon{
             padding: 0.5em;
             max-width: 9em;
             max-height: 9em;
-            background-color: #ffffff;
-            box-shadow: 0 0 0 0.1em #000000, 0 0 0 0.3em #66bf38, 0 0 0 0.4em #000000, inset 0 0 0.5em #00220077;
             border-radius: 1em;
             @media screen and (max-width : 800px){
                 padding: 0.2em;

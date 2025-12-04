@@ -244,6 +244,38 @@ div.tag{
         border-color: #3f883d;
         color: #295828;
     }
+    .swift{
+        border-color: #f05138;
+        color: #b23220;
+    }
+    .python{
+        border-color: #306998;
+        color: #204d73;
+    }
+    .php{
+        border-color: #787cb5;
+        color: #4e5282;
+    }
+    .java{
+        border-color: #d68b44;
+        color: #81532e;
+    }
+    .ios{
+        border-color: #999999;
+        color: #666666;
+    }
+    .django{
+        border-color: #128659;
+        color: #0e5b44;
+    }
+    .ogre3d{
+        border-color: #5cb265;
+        color: #3a804e;
+    }
+    .cpp{
+        border-color: #00599c;
+        color: #003f66;
+    }
 }
 
 div#message_cover{
@@ -320,5 +352,19 @@ section#message{
                 background-color: #55aa30;
             }
         }
+    }
+}
+
+article.project img.project_icon{
+    padding: 0.2em;
+    max-width: 4.5em;
+    max-height: 4.5em;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 0.1em #000000, 0 0 0 0.3em #66bf38, 0 0 0 0.4em #000000, inset 0 0 0.5em #00220077;
+    border-radius: 1em;
+    @media screen and (max-width : 800px){
+        padding: 0.2em;
+        max-width: 13vw;
+        max-height: 13vw;
     }
 }

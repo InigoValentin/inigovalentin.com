@@ -62,20 +62,6 @@ section#projects{
         > a{
             display: inline-block;
             margin: 0 1em 0 0;
-
-            img{
-                padding: 0.2em;
-                max-width: 4.5em;
-                max-height: 4.5em;
-                background-color: #ffffff;
-                box-shadow: 0 0 0 0.1em #000000, 0 0 0 0.3em #66bf38, 0 0 0 0.4em #000000, inset 0 0 0.5em #00220077;
-                border-radius: 1em;
-                @media screen and (max-width : 800px){
-                    padding: 0.2em;
-                    max-width: 13vw;
-                    max-height: 13vw;
-                }
-            }
         }
 
         div.project_content{

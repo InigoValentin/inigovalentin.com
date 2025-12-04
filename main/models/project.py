@@ -51,4 +51,4 @@ class ProjectTag(models.Model):
     priority = models.IntegerField()
     visible = models.BooleanField()
     def className(self):
-        return self.name.replace(" ", "").lower()
+        return self.name.replace(" ", "").replace("+", "p").lower()
