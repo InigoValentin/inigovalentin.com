@@ -9,7 +9,7 @@ class License(models.Model):
         verbose_name = "License"
         """ Model name, singular form. """
 
-        verbose_name_plural = "License"
+        verbose_name_plural = "Licenses"
         """ Model name, plural form. """
 
         ordering = ['id']

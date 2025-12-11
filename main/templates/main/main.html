@@ -70,13 +70,14 @@
         {% translate "Contact Me" %}
         <img src='/static/icon/ui/close.svg' title='Close'/>
       </h2>
-      <form id="message_form" action="/send_message/" method="post">
+      <form id="message_form" onsubmit="sendMessage(); return false;">
         <label for="name">{% translate "Your name:" %}</label>
         <input type="text" id="name" name="name" required />
         <label for="email">{% translate "eMail:" %}</label>
         <input type="email" id="email" name="email" required />
         <label for="message">{% translate "Message:" %}</label>
         <textarea id="message" name="message" required></textarea>
+        <input type="hidden" id="lang" name="lang" value="{{ LANGUAGE_CODE }}"/>
         <button type="submit">{% translate "Send" %}</button>
       </form>
     </section>

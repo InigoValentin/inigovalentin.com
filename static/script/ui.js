@@ -13,7 +13,27 @@ function closeMessage(){
 }
 
 function setLanguage(lang){
-    console.log("SETTING COOKIE " + lang);
     document.cookie = "language=" + lang + ";path=/;max-age=31536000";
     location.reload();
+}
+
+function sendMessage(){
+    const form = document.querySelector('#message_form');
+    const fd = new FormData(form);
+    const name = fd.get('name') ?? '';
+    const email = fd.get('email') ?? '';
+    const text = fd.get('message') ?? '';
+    const lang = fd.get('lang') ?? '';
+    fetch("/api/messages/", {
+        method: "POST",
+        body: JSON.stringify({
+            name: name,
+            email: email,
+            text: text,
+            lang: lang
+        }),
+        headers: {"Content-Type": "application/json"}
+    })
+    .then((response) => response.json())
+    .then((json) => console.log(json))
 }
