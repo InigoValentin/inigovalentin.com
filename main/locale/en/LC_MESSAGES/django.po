@@ -1,0 +1,96 @@
+# English translations.
+# Copyright (C) 2025 Iñigo Valentin
+# This file is distributed under the GPLv3.
+# Iñigo Valentin, 2025.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: 0.0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-12-15 19:08+0100\n"
+"PO-Revision-Date: 2025-12-15 19:08+0100\n"
+"Last-Translator: Iñigo Valentin\n"
+"Language-Team: Iñigo Valentin\n"
+"Language: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/main/home.html:32
+msgid "More about me"
+msgstr ""
+
+#: templates/main/home.html:36 templates/main/main.html:35
+#: templates/main/projects.html:16 views.py:51
+msgid "Projects"
+msgstr ""
+
+#: templates/main/home.html:49
+msgid "See all projects"
+msgstr ""
+
+#: templates/main/main.html:33
+msgid "Home"
+msgstr ""
+
+#: templates/main/main.html:34
+msgid "About Me"
+msgstr ""
+
+#: templates/main/main.html:42 templates/main/main.html:70
+msgid "Contact Me"
+msgstr ""
+
+#: templates/main/main.html:52
+msgid "All content licensed under GPLv3 unless stated otherwise."
+msgstr ""
+
+#: templates/main/main.html:55
+msgid "Help"
+msgstr ""
+
+#: templates/main/main.html:74
+msgid "Your name:"
+msgstr ""
+
+#: templates/main/main.html:76
+msgid "eMail:"
+msgstr ""
+
+#: templates/main/main.html:78
+msgid "Message:"
+msgstr ""
+
+#: templates/main/main.html:81
+msgid "There was an error sending the message"
+msgstr ""
+
+#: templates/main/main.html:82
+msgid "Send"
+msgstr ""
+
+#: templates/main/main.html:86
+msgid "Sending..."
+msgstr ""
+
+#: templates/main/main.html:90
+msgid "Success"
+msgstr ""
+
+#: templates/main/main.html:92
+msgid "Message Sent"
+msgstr ""
+
+#: templates/main/main.html:93
+msgid "I'll get in touch with you soon."
+msgstr ""
+
+#: templates/main/main.html:96
+msgid "Close"
+msgstr ""
+
+#: views.py:33
+msgid "About me"
+msgstr ""

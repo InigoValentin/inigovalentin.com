@@ -4,6 +4,7 @@ from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import Project, Profile
 from api.serializers import ProjectImageSerializer
 
+
 class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
     """ View for projects image details and edition. """
 
@@ -17,16 +18,18 @@ class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """
-        Filter project images.
+        """ Filter project images.
 
         Authenticated users see all, non authenticated see only visible
         images from visible projects. Also, the project can be filtered by id
         or permalink.
+
+        Returns:
+            [ProjectImage]: The accessible project images.
         """
 
-        project_id = self.kwargs.get('project_id')
-        project_permalink = self.kwargs.get('project_permalink')
+        project_id = self.kwargs.get("project_id")
+        project_permalink = self.kwargs.get("project_permalink")
         if isinstance(project_id, int):
             queryset = Project.objects.filter(id = project_id)
         elif isinstance(project_permalink, str):
@@ -42,15 +45,19 @@ class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
         if queryset.exists():
             project = queryset.first()
             if isinstance(self.request.user, Profile):
-                return project.projectImage.all()
+                return project.images.all()
             else:
-                return project.projectImage.filter(visible=True)
+                return project.images.filter(visible=True)
 
         return queryset.none()
 
     def get_object(self):
-        """ Look up project image by image id. """
+        """ Look up project image by image id.
 
-        id = self.kwargs.get('id')
+        Returns:
+            ProjectImage | None: The requested project image.
+        """
+
+        id = self.kwargs.get("id")
         queryset = self.get_queryset()
         return queryset.get(id=int(id))

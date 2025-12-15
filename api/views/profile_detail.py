@@ -5,11 +5,14 @@ from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import Profile
 from api.serializers import ProfileSerializer
 
+
 class ProfileDetail(generics.RetrieveUpdateDestroyAPIView):
     """ View for profile details, for GET requests. """
 
-    queryset = Profile.objects.first()
-    """ The set of profile that are accessible (the first one). """
+    # Avoid evaluating a query at import time (which causes errors when
+    # the DB/tables are not yet created). Use a lazy queryset instead.
+    queryset = Profile.objects.all()
+    """ The set of profiles that are accessible (use queryset, return first in get_object). """
 
     serializer_class = ProfileSerializer
     """ The serializer for the view. """
@@ -21,18 +24,30 @@ class ProfileDetail(generics.RetrieveUpdateDestroyAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_object(self):
-        """ Overriden to be able to not use lookup_field. """
+        """ Overriden to be able to not use lookup_field.
 
-        return self.queryset
+        Returns:
+            Profile | None: The first profile.
+        """
+
+        # Return the first profile from the lazy queryset when requested.
+        return self.queryset.first()
 
     def get_permissions(self):
-        """
-        Return permissions depending on the request method.
+        """ Checks permissions depending on the request method.
 
         - POST and DELETE methods are always disabled, only one profile can
           exist and they can't be created or deleted.
         - HEAD, OPTIONS methods are always allowed, they don't return data
         - GET, PUT, PATCH, DELETE require authentication.
+
+        Returns:
+            []: List of effective permissions
+
+        Raises:
+            AuthenticationFailed: If API key authentication failed.
+            PermissionDenied: Insufficient permissions for the operation.
+            MethodNotAllowed: The request was either POST or DELETE.
         """
 
         if self.request and self.request.method in ["GET", "HEAD", "OPTIONS"]:

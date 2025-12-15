@@ -2,12 +2,13 @@ from rest_framework import generics
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import Project, Profile
-from api.serializers import ProjectUrlSerializer
+from api.serializers import ProjectURLSerializer
 
-class ProjectUrlListCreate(generics.ListCreateAPIView):
+
+class ProjectURLListCreate(generics.ListCreateAPIView):
     """ View for project URLs list and creation. """
 
-    serializer_class = ProjectUrlSerializer
+    serializer_class = ProjectURLSerializer
     """ The serializer for the view. """
 
     authentication_classes = [APIKeyAuthentication]
@@ -17,16 +18,18 @@ class ProjectUrlListCreate(generics.ListCreateAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """
-        Filter project URLs.
+        """ Filter project URLs.
 
         Authenticated users see all, non authenticated see only visible URLs
         from visible projects. Also, the project can be filtered by id or
         permalink.
+
+        Returns:
+            [ProjectURL]: The accessible project URLs.
         """
 
-        project_id = self.kwargs.get('project_id')
-        project_permalink = self.kwargs.get('project_permalink')
+        project_id = self.kwargs.get("project_id")
+        project_permalink = self.kwargs.get("project_permalink")
         if isinstance(project_id, int):
             queryset = Project.objects.filter(id = project_id)
         elif isinstance(project_permalink, str):
@@ -42,8 +45,8 @@ class ProjectUrlListCreate(generics.ListCreateAPIView):
         if queryset.exists():
             project = queryset.first()
             if isinstance(self.request.user, Profile):
-                return project.projectUrl.all()
+                return project.projectURL.all()
             else:
-                return project.projectUrl.filter(visible=True)
+                return project.projectURL.filter(visible=True)
 
         return queryset.none()

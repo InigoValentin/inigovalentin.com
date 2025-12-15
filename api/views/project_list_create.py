@@ -4,6 +4,7 @@ from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import Project, Profile
 from api.serializers import ProjectSerializer
 
+
 class ProjectListCreate(generics.ListCreateAPIView):
     """ View for project list and creation. """
 
@@ -17,11 +18,13 @@ class ProjectListCreate(generics.ListCreateAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """
-        Filter projects: authenticated users see all, non authenticated ones
+        """ Filter projects: authenticated users see all, non authenticated ones
         see only visible projects.
+
+        Returns:
+            [Project]: The accessible projects.
         """
 
         if isinstance(self.request.user, Profile):
             return Project.objects.all()
-        return Project.objects.filter(visible=True)
+        return Project.objects.filter(visible = True)

@@ -1,19 +1,22 @@
 from rest_framework import serializers
-from main.models import ProjectImage
-from main.models.profile import Profile
+from main.models import ProjectImage, Profile
+
 
 class ProjectImageSerializer(serializers.ModelSerializer):
     """ Handles the serialization of project image models. """
+
 
     class Meta:
         """ Default values for the serializer. """
 
         model = ProjectImage
-        fields = '__all__'
+        """ The model consumed by the serializer. """
+
+        fields = "__all__"
+        """ Model fields to include (all of them). """
 
     def __init__(self, *args, **kwargs):
-        """
-        Overrides the initialization for the serializer.
+        """ Overrides the initialization for the serializer.
 
         Used to show different fields depending on wether the user has been
         authenticated in the request.
@@ -24,11 +27,11 @@ class ProjectImageSerializer(serializers.ModelSerializer):
         """
 
         super().__init__(*args, **kwargs)
-        request = self.context.get('request')
+        request = self.context.get("request")
         if request and request.user and isinstance(request.user, Profile):
             pass  # Keep all fields from Meta.fields
         else:
-            disallowed_fields = ['pk', 'visible']
+            disallowed_fields = ["pk", "visible",]
             # Remove fields in the list
             for field in list(disallowed_fields):
                 self.fields.pop(field)

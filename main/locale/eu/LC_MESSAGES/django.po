@@ -1,18 +1,18 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Basque translations.
+# Copyright (C) 2025 Iñigo Valentin
+# This file is distributed under the GPLv3.
+# Iñigo Valentin, 2025.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-12-04 18:08+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"POT-Creation-Date: 2025-12-15 19:08+0100\n"
+"PO-Revision-Date: 2025-12-15 19:08+0100\n"
+"Last-Translator: Iñigo Valentin\n"
+"Language-Team: Iñigo Valentin\n"
+"Language: Basque\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,6 +39,10 @@ msgstr "Hasiera"
 msgid "About Me"
 msgstr "Ni"
 
+#: templates/main/main.html:42 templates/main/main.html:70
+msgid "Contact Me"
+msgstr "Idatzi mezu bat"
+
 #: templates/main/main.html:52
 msgid "All content licensed under GPLv3 unless stated otherwise."
 msgstr "Eduki guztia GPLv3 lizentziapean dago, bestelakorik adierazi ezean."
@@ -46,10 +50,6 @@ msgstr "Eduki guztia GPLv3 lizentziapean dago, bestelakorik adierazi ezean."
 #: templates/main/main.html:55
 msgid "Help"
 msgstr "Laguntza"
-
-#: templates/main/main.html:70
-msgid "Contact Me"
-msgstr "Idatzi mezu bat"
 
 #: templates/main/main.html:74
 msgid "Your name:"
@@ -63,12 +63,34 @@ msgstr "eMail:"
 msgid "Message:"
 msgstr "Mezua:"
 
-#: templates/main/main.html:80
+#: templates/main/main.html:81
+msgid "There was an error sending the message"
+msgstr "Mezua bidaltzean errore bat gertatu da."
+
+#: templates/main/main.html:82
 msgid "Send"
 msgstr "Bidali"
 
+#: templates/main/main.html:86
+msgid "Sending..."
+msgstr "Bidaltzen..."
+
+#: templates/main/main.html:90
+msgid "Success"
+msgstr "Bidalia"
+
+#: templates/main/main.html:92
+msgid "Message Sent"
+msgstr "MezuaBidalia:"
+
+#: templates/main/main.html:93
+msgid "I'll get in touch with you soon."
+msgstr "Laster jarriko naiz zurekin harremanetan."
+
+#: templates/main/main.html:96
+msgid "Close"
+msgstr "Itxi"
+
 #: views.py:33
-#, fuzzy
-#| msgid "More about me"
 msgid "About me"
 msgstr "Niri buruz"

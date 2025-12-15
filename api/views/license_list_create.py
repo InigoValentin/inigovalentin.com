@@ -4,6 +4,7 @@ from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import License
 from api.serializers import LicenseSerializer
 
+
 class LicenseListCreate(generics.ListCreateAPIView):
     """ View for license list and license creation. """
 

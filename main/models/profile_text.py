@@ -1,8 +1,10 @@
 from django.db import models
 from .profile import Profile
 
+
 class ProfileText(models.Model):
     """ A model representing a piece of text assiciated to a profile. """
+
 
     class Meta:
         """ Meta information for the ProfileText model. """
@@ -17,29 +19,44 @@ class ProfileText(models.Model):
         """ Default ordering for querysets: by priority. """
 
     pk = models.CompositePrimaryKey("profile", "key")
-    """ The composite primary key: the profile and the text key. """
+    """ Primary key, composed of profile and text key."""
 
-    profile = models.ForeignKey(Profile, on_delete=models.PROTECT, related_name='profileText', verbose_name="Profile", help_text="The profile this text is associated with.")
+    profile = models.ForeignKey(
+      Profile, on_delete = models.PROTECT, related_name = 'texts',
+      verbose_name = "Texts", help_text = "The profile this text is associated with."
+    )
     """ The profile this text is associated with. """
 
-    key = models.CharField(max_length=32, verbose_name="Key", help_text="The key identifying this text.")
+    key = models.CharField(
+      max_length = 32, verbose_name = "Key", help_text = "The key identifying this text."
+    )
     """ The key identifying this text. """
 
-    content = models.TextField(null = False, verbose_name="Content", help_text="The content of the text.")
+    content = models.TextField(
+      null = False, verbose_name = "Content", help_text = "The content of the text."
+    )
     """ The content of the text. """
 
-    homePage = models.BooleanField(default=True, verbose_name="Show in home page", help_text="Whether this text should be shown on the home page.")
+    home_page = models.BooleanField(
+      default = True, verbose_name = "Show in home page",
+      help_text = "Whether this text should be shown on the home page."
+    )
     """ Indicates whether this text should be shown on the home page. """
 
-    profilePage = models.BooleanField(default=True, verbose_name="Show in profile page", help_text="Whether this text should be shown on the profile page.")
+    profile_page = models.BooleanField(
+      default = True, verbose_name = "Show in profile page",
+      help_text = "Whether this text should be shown on the profile page."
+    )
     """ Indicates whether this text should be shown on the profile page. """
 
-    priority = models.IntegerField(verbose_name="Priority", help_text="The priority of this text for ordering purposes.")
+    priority = models.IntegerField(
+      verbose_name = "Priority",
+      help_text = "The priority of this text for ordering purposes."
+    )
     """ The priority of this text for ordering purposes. """
 
     def __str__(self):
-        """
-        Generates a string representation of the text.
+        """ Generates a string representation of the text.
 
         Returns:
             str: The actual content of the text.

@@ -4,6 +4,7 @@ from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import Project, Profile
 from api.serializers import ProjectSerializer
 
+
 class ProjectDetail(generics.RetrieveUpdateDestroyAPIView):
     """ View for projects details and edition. """
 
@@ -19,17 +20,25 @@ class ProjectDetail(generics.RetrieveUpdateDestroyAPIView):
     def get_queryset(self):
         """
         Filter accessible projects: authenticated users see all, non
-        authenticated see only visible projects. """
+        authenticated see only visible projects.
+
+        Returns:
+            [Profile] The accessible projects.
+        """
 
         if isinstance(self.request.user, Profile):
             return Project.objects.all()
-        return Project.objects.filter(visible=True)
+        return Project.objects.filter(visible = True)
 
     def get_object(self):
-        """ Look up project by id or permalink. """
+        """ Look up project by id or permalink.
 
-        pk = self.kwargs.get('pk')
-        permalink = self.kwargs.get('permalink')
+        Returns:
+            Profile | None: The requested project.
+        """
+
+        pk = self.kwargs.get("pk")
+        permalink = self.kwargs.get("permalink")
         queryset = self.get_queryset()
         if isinstance(pk, int):
             return queryset.get(id=int(pk))

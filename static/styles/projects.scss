@@ -1,39 +1,36 @@
-
 section#projects{
-    margin: auto;
-    max-width: 80em;
+  margin: auto;
+  max-width: 80em;
 
-    article{
-        position: relative;
-        margin: 0;
-        padding: 1em;
-        display: flex;
-        border-radius: 0;;
-        border-top: #55aa5599 0.02em solid;
+  article{
+    position: relative;
+    margin: 0;
+    padding: 1em;
+    display: flex;
+    border-radius: 0;
+    border-top: #55aa5599 0.02em solid;
 
-        @media screen and (max-width : 800px){
-            margin: 0.3em auto;
-            padding: 0.3em;
-        }
-
-        h3{
-            margin: 0 0 0.5em 0;
-        }
-
-        > a{
-            display: inline-block;
-            margin: 0 1em 0 0;
-
-            img.project_icon{
-                max-width: 6.5em;
-                max-height: 6.5em;
-            }
-
-        }
-
-        div.project_content{
-            display: inline-block;
-            vertical-align: top;
-        }
+    @media screen and (max-width : 800px){
+      margin: 0.3em auto;
+      padding: 0.3em;
     }
+
+    h3{margin: 0 0 0.5em 0;}
+
+    > a{
+      display: inline-block;
+      margin: 0 1em 0 0;
+
+      img.project_icon{
+        max-width: 6.5em;
+        max-height: 6.5em;
+      }
+
+    }
+
+    div.project_content{
+      display: inline-block;
+      vertical-align: top;
+    }
+  }
 }

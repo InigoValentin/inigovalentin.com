@@ -1,30 +1,41 @@
 from modeltranslation.translator import translator, TranslationOptions
-from .models.profile_text import ProfileText
-from .models.profile_image import ProfileImage
-from .models.social import Social
-from .models.project import Project
-from .models.license import License
-from .models.project_image import ProjectImage
-from .models.project_url import ProjectUrl
-from .models.tag import Tag
+from .models import \
+  ProfileText, ProfileImage, Social, Project, License, ProjectImage, ProjectURL, Tag
+
 
 class CommonTranslationOptions(TranslationOptions):
-    fields = ('name', 'description')
+    """ Defines the translatable fields for a common model. """
+
+    fields = ("name", "description",)
+    """ The fields to translate. """
+
 
 class ProjectTranslationOptions(CommonTranslationOptions):
-    fields = ('header', 'comment', )
+    """ Defines the translatable fields for a project model. """
+
+    fields = ("header", "comment",)
+    """ The fields to translate. """
+
 
 class ProfileTextTranslationOptions(TranslationOptions):
-    fields = ('content', )
+    """ Defines the translatable fields for a profile text model. """
+
+    fields = ("content",)
+    """ The fields to translate. """
+
 
 class ProfileImageTranslationOptions(TranslationOptions):
-    fields = ('name', )
+    """ Defines the translatable fields for a profile image model. """
+
+    fields = ("name",)
+    """ The fields to translate. """
+
 
 translator.register(Social, CommonTranslationOptions)
 translator.register(License, CommonTranslationOptions)
 translator.register(Project, ProjectTranslationOptions)
 translator.register(ProjectImage, CommonTranslationOptions)
-translator.register(ProjectUrl, CommonTranslationOptions)
+translator.register(ProjectURL, CommonTranslationOptions)
 translator.register(Tag, CommonTranslationOptions)
 translator.register(ProfileText, ProfileTextTranslationOptions)
 translator.register(ProfileImage, ProfileImageTranslationOptions)

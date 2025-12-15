@@ -4,6 +4,7 @@ from inigovalentin_com.middleware.authentication import APIKeyAuthentication
 from main.models import Tag
 from api.serializers import TagSerializer
 
+
 class TagDetail(generics.RetrieveUpdateDestroyAPIView):
     """ View for tag details and edition. """
 

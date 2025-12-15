@@ -17,32 +17,46 @@ class Social(models.Model):
         """ Default ordering for querysets: by priority. """
 
     pk = models.CompositePrimaryKey("profile", "id")
-    """ The composite primary key: the profile and the social link ID. """
+    """ Primary key, composed of profile and social id."""
 
-    profile = models.ForeignKey(Profile, on_delete=models.PROTECT, related_name='socials', verbose_name="Profile", help_text="The profile this social link is associated with.")
+    profile = models.ForeignKey(
+      Profile, on_delete = models.PROTECT, related_name = 'socials',
+      verbose_name = "Socials", help_text = "The profile this social link is associated with."
+    )
     """ The profile this social link is associated with. """
 
-    id = models.IntegerField(verbose_name="ID", help_text="The social link identifier.")
+    id = models.IntegerField(verbose_name = "ID", help_text = "The social link identifier.")
     """ The social link identifier. """
 
-    name = models.CharField(max_length=64, verbose_name="Name", help_text="The social media site name.")
+    name = models.CharField(
+      max_length = 64, verbose_name = "Name", help_text = "The social media site name."
+    )
     """ The social media site name. """
 
-    description = models.TextField(null=True, blank=True, max_length=100, verbose_name="Description", help_text="The social media link description.")
+    description = models.TextField(
+      null = True, blank = True, max_length = 100,
+      verbose_name = "Description", help_text = "The social media link description."
+    )
     """ The social media link description. """
 
-    icon = models.ImageField(verbose_name="Icon", help_text="The social media site icon", upload_to="icons/social/")
+    icon = models.ImageField(
+      verbose_name = "Icon", help_text = "The social media site icon", upload_to = "icons/social/"
+    )
     """ The social media site icon. """
 
-    url = models.TextField(verbose_name="URL", help_text="The social media link URL.")
+    url = models.TextField(
+      verbose_name = "URL", help_text = "The social media link URL."
+    )
     """ The social media link URL. """
 
-    priority = models.IntegerField(verbose_name="Priority", help_text="The priority of this social link for ordering purposes.")
+    priority = models.IntegerField(
+      verbose_name = "Priority",
+      help_text = "The priority of this social link for ordering purposes."
+    )
     """ The priority of this social link for ordering purposes. """
 
     def __str__(self):
-        """
-        Generates a string representation of the link.
+        """ Generates a string representation of the link.
 
         Returns:
             str: The name and the url.

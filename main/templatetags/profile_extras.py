@@ -3,8 +3,7 @@ register = template.Library()
 
 @register.filter
 def get_text(profile, key):
-    """
-    Obtains an arbitrary profile text from a template
+    """Obtains an arbitrary profile text from a template
 
     Usage: {{ profile|get_text:"TAGLINE" }}
 
