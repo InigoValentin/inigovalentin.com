@@ -1,11 +1,11 @@
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from inigovalentin_com.middleware.authentication import APIKeyAuthentication
-from main.models import Project, Profile, ProjectImage
+from main.models import Project, Profile
 from api.serializers.project_image_serializer import ProjectImageSerializer
 
 class ProjectImageListCreate(generics.ListCreateAPIView):
-    """ View for project imagess, for GET and POST requests. """
+    """ View for project images list and creation. """
 
     serializer_class = ProjectImageSerializer
     """ The serializer for the view. """
@@ -17,7 +17,13 @@ class ProjectImageListCreate(generics.ListCreateAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """Filter project images: authenticated users see all, anonymous see only visible."""
+        """
+        Filter project images.
+
+        Authenticated users see all, non authenticated see only visible
+        images from visible projects. Also, the project can be filtered by id
+        or permalink.
+        """
 
         project_id = self.kwargs.get('project_id')
         project_permalink = self.kwargs.get('project_permalink')
@@ -28,10 +34,11 @@ class ProjectImageListCreate(generics.ListCreateAPIView):
         else:
             queryset = Project.objects.none()
 
-        # Filter by visibility based on authentication
+        # Filter projects by visibility based on authentication.
         if not isinstance(self.request.user, Profile):
             queryset = queryset.filter(visible=True)
 
+        # Filter images by visibility based on authentication.
         if queryset.exists():
             project = queryset.first()
             if isinstance(self.request.user, Profile):

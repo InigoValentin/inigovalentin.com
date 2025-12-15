@@ -5,7 +5,7 @@ from main.models import Project, Profile
 from api.serializers import ProjectSerializer
 
 class ProjectDetail(generics.RetrieveUpdateDestroyAPIView):
-    """ View for projects details, for GET requests. """
+    """ View for projects details and edition. """
 
     serializer_class = ProjectSerializer
     """ The serializer for the view. """
@@ -17,7 +17,9 @@ class ProjectDetail(generics.RetrieveUpdateDestroyAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """Filter projects: authenticated users see all, anonymous see only visible."""
+        """
+        Filter accessible projects: authenticated users see all, non
+        authenticated see only visible projects. """
 
         if isinstance(self.request.user, Profile):
             return Project.objects.all()

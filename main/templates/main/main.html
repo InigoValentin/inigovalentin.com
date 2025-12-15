@@ -39,7 +39,7 @@
     <footer>
       <div id='footer_left'>
         <span class="social" onclick="openMessage();">
-            <img src='/static/icon/ui/email.svg' title="CONTACT ME"/>
+            <img src='/static/icon/ui/email.svg' title='{% translate "Contact Me" %}'/>
         </span>
         {% for social in profile.get_socials %}
           <a class='social' href="{{social.url}}" target='_blank' title='{{social.name}}'>
@@ -64,11 +64,11 @@
         </div>
       </div>
     </footer>
-    <div id="message_cover" onclick="closeMessage();"></div>
+    <div id="message_cover"></div>
     <section id="message">
-      <h2 onClick="closeMessage();">
+      <h2 id="message_title" onClick="closeMessage();">
         {% translate "Contact Me" %}
-        <img src='/static/icon/ui/close.svg' title='Close'/>
+        <img id='message_close' src='/static/icon/ui/close.svg' title='Close'/>
       </h2>
       <form id="message_form" onsubmit="sendMessage(); return false;">
         <label for="name">{% translate "Your name:" %}</label>
@@ -78,8 +78,23 @@
         <label for="message">{% translate "Message:" %}</label>
         <textarea id="message" name="message" required></textarea>
         <input type="hidden" id="lang" name="lang" value="{{ LANGUAGE_CODE }}"/>
+        <span id="message_error">{% translate "There was an error sending the message" %}</span>
         <button type="submit">{% translate "Send" %}</button>
       </form>
+      <div id="message_sending">
+        <span class="spinner"></span>
+        <span class="text">{% translate "Sending..." %}</span>
+      </div>
+      <div id="message_sent">
+        <div>
+          <img src='/static/icon/ui/success.png' title='{% translate "Success" %}'/>
+          <div>
+            <h4>{% translate "Message Sent" %}</h4>
+            {% translate "I'll get in touch with you soon." %}
+          </div>
+        </div>
+        <button onClick="closeMessage()">{% translate "Close" %}</button>
+      </div>
     </section>
   </body>
 </html>

@@ -2,6 +2,9 @@ from rest_framework import serializers
 from main.models import Project
 from main.models.profile import Profile
 from .project_image_serializer import ProjectImageSerializer
+from .project_url_serializer import ProjectUrlSerializer
+from .tag_serializer import TagSerializer
+from .license_serializer import LicenseSerializer
 
 class ProjectSerializer(serializers.ModelSerializer):
     """ Handles the serialization of project models. """
@@ -14,6 +17,15 @@ class ProjectSerializer(serializers.ModelSerializer):
 
     images = ProjectImageSerializer(source='projectImage', many=True, read_only=True)
     """ Include the project images. """
+
+    urls = ProjectUrlSerializer(source='projectUrl', many=True, read_only=True)
+    """ Include the project URLs. """
+
+    tags = TagSerializer(many=True, read_only=True)
+    """ Include the project tags. """
+
+    license = LicenseSerializer(read_only=True)
+    """ Include the project tags. """
 
     def __init__(self, *args, **kwargs):
         """

@@ -25,6 +25,7 @@ class Message(models.Model):
     """ The sender's name. """
 
     email = models.EmailField(verbose_name="eMail", help_text="Sendes's email")
+    """ The sender's email address. """
 
     text = models.TextField(max_length=4000, verbose_name="Text", help_text="Contents of the message")
     """ A contents of the meessage. """
@@ -39,9 +40,17 @@ class Message(models.Model):
         Returns:
             str: The license name.
         """
-        str = "[" + self.name + "][" + self.time.strftime('%Y-%m-%d %H:%M:%S') + "] "
+        str = "[" + self.name + "][" + self.sent.strftime('%Y-%m-%d %H:%M:%S') + "] "
         if len(self.text) > 40:
             str += self.text[0:30]
         else:
             str += self.text
         return str
+
+    def short_text(self):
+        if len(self.text) > 30:
+            return self.text[0:25] + "..."
+        else:
+            return self.text
+
+    short_text.short_description = "Content"

@@ -6,36 +6,33 @@ from main.models import Project, Profile, Message
 from api.serializers.message_serializer import MessageSerializer
 
 class MessageListCreate(generics.ListCreateAPIView):
-    """ View for messages, for GET and POST requests. """
+    """ View for message list and creation. """
 
     queryset = Message.objects.all()
-    """ The queryset for the view. """
+    """ The set of messages that are accessible (all of them). """
 
     serializer_class = MessageSerializer
     """ The serializer for the view. """
-
-    authentication_classes = [APIKeyAuthentication]
-    """ Authentication methods: API key. """
 
     def get_permissions(self):
         """
         Return permissions depending on the request method.
 
-        - Safe methods (GET/HEAD/OPTIONS): require authentication, so only the
-          user can read their messages
         - POST method dont require authentication, anyone can send messages.
-        - Other methods are, as of now, disabled.
+        - HEAD, OPTIONS methods are always allowed, they don't return data
+        - GET, PUT, PATCH, DELETE require authentication.
         """
 
+        # Any user can POST. Also, HEAD and OPTIONS are safe.
+        if self.request and self.request.method in ["POST", "HEAD", "OPTIONS"]:
+            return [AllowAny()]
+        # Any other (GET, PUT, DELETE and PATCH) require authentication.
         auth = APIKeyAuthentication()
         try:
-            auth_result = auth.authenticate(self.request)   # returns (user, auth) or None
+            auth_result = auth.authenticate(self.request)
         except AuthenticationFailed as e:
-            raise e
+            raise AuthenticationFailed("Invalid API key")
         if auth_result is not None:
             return [AllowAny()]
         else:
-            if self.request and self.request.method in permissions.SAFE_METHODS:
-                raise PermissionDenied("Authentication required")
-            else:
-                return [AllowAny()]
+            raise PermissionDenied("Authentication required")

@@ -5,7 +5,7 @@ from main.models import Project, Profile
 from api.serializers import ProjectSerializer
 
 class ProjectListCreate(generics.ListCreateAPIView):
-    """ View for projects, for GET and POST requests. """
+    """ View for project list and creation. """
 
     serializer_class = ProjectSerializer
     """ The serializer for the view. """
@@ -17,7 +17,10 @@ class ProjectListCreate(generics.ListCreateAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """Filter projects: authenticated users see all, anonymous see only visible."""
+        """
+        Filter projects: authenticated users see all, non authenticated ones
+        see only visible projects.
+        """
 
         if isinstance(self.request.user, Profile):
             return Project.objects.all()

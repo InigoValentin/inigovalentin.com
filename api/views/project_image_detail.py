@@ -5,7 +5,7 @@ from main.models import Project, Profile
 from api.serializers import ProjectImageSerializer
 
 class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
-    """ View for projects image details, for GET requests. """
+    """ View for projects image details and edition. """
 
     serializer_class = ProjectImageSerializer
     """ The serializer for the view. """
@@ -17,7 +17,13 @@ class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
     """ Permissions: All can read, authenticated can alter. """
 
     def get_queryset(self):
-        """Filter project images: authenticated users see all, anonymous see only visible."""
+        """
+        Filter project images.
+
+        Authenticated users see all, non authenticated see only visible
+        images from visible projects. Also, the project can be filtered by id
+        or permalink.
+        """
 
         project_id = self.kwargs.get('project_id')
         project_permalink = self.kwargs.get('project_permalink')
@@ -28,10 +34,11 @@ class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
         else:
             queryset = Project.objects.none()
 
-        # Filter by visibility based on authentication
+        # Filter projects by visibility based on authentication
         if not isinstance(self.request.user, Profile):
             queryset = queryset.filter(visible=True)
 
+        # Filter images by visibility based on authentication.
         if queryset.exists():
             project = queryset.first()
             if isinstance(self.request.user, Profile):
@@ -42,7 +49,7 @@ class ProjectImageDetail(generics.RetrieveUpdateDestroyAPIView):
         return queryset.none()
 
     def get_object(self):
-        """ Look up project by id or permalink. """
+        """ Look up project image by image id. """
 
         id = self.kwargs.get('id')
         queryset = self.get_queryset()

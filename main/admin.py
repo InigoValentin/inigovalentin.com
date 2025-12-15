@@ -27,12 +27,12 @@ class LicenseAdmin(admin.ModelAdmin):
     pass
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('name', 'id', 'visible')
+    list_display = ('name', 'id', 'priority', 'visible')
     inlines = [ProjectImagesInline, ProjectUrlsInline]
     pass
 
 class MessageAdmin(admin.ModelAdmin):
-    pass
+    list_display = ('id', 'sent', 'name', 'email', 'short_text')
 
 admin.site.register(License, LicenseAdmin)
 admin.site.register(Tag, TagAdmin)
