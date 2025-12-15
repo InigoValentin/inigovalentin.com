@@ -46,6 +46,9 @@ class Profile(models.Model):
     date = models.DateTimeField(default=datetime.now, verbose_name="Date", help_text="Profile creation date")
     """ The profile creation date. """
 
+    api_key = models.CharField(blank=True, max_length=40, unique=True)
+    """ The users API key. """
+
     def get_absolute_url(self):
         """
         Returns the absolute URL to access the profile instance.

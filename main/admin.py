@@ -1,13 +1,5 @@
 from django.contrib import admin
-from .models.license import License
-from .models.profile import Profile
-from .models.profile_image import ProfileImage
-from .models.profile_text import ProfileText
-from .models.project import Project
-from .models.project_image import ProjectImage
-from .models.project_url import ProjectUrl
-from .models.social import Social
-from .models.tag import Tag
+from .models import License, Profile, ProfileImage, ProfileText, Project, ProjectImage, ProjectUrl, Social, Tag, Message
 
 class ProfileImagesInline(admin.TabularInline):
     model = ProfileImage
@@ -35,11 +27,15 @@ class LicenseAdmin(admin.ModelAdmin):
     pass
 
 class ProjectAdmin(admin.ModelAdmin):
-    list_display = ('name', 'id', 'visible')
+    list_display = ('name', 'id', 'priority', 'visible')
     inlines = [ProjectImagesInline, ProjectUrlsInline]
     pass
+
+class MessageAdmin(admin.ModelAdmin):
+    list_display = ('id', 'sent', 'name', 'email', 'short_text')
 
 admin.site.register(License, LicenseAdmin)
 admin.site.register(Tag, TagAdmin)
 admin.site.register(Project, ProjectAdmin)
 admin.site.register(Profile, ProfileAdmin)
+admin.site.register(Message, MessageAdmin)

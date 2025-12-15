@@ -7,6 +7,7 @@ from .project import Project
 from .project_image import ProjectImage
 from .project_url import ProjectUrl
 from .social import Social
+from .message import Message
 
 __all__ = [
     'Profile',
@@ -18,4 +19,5 @@ __all__ = [
     'ProjectImage',
     'ProjectUrl',
     'Social',
+    'Message'
 ]
